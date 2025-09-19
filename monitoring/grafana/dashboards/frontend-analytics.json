@@ -1,0 +1,134 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Frontend Analytics Dashboard",
+    "tags": ["frontend", "analytics", "logs"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Error Logs",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "{level=\"error\"}",
+            "refId": "A"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "Warning Logs",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "{level=\"warn\"}",
+            "refId": "A"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "title": "Page Views (Last Hour)",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "count_over_time({event_type=\"page_view\"}[1h])",
+            "refId": "A"
+          }
+        ],
+        "gridPos": {
+          "h": 6,
+          "w": 6,
+          "x": 0,
+          "y": 8
+        }
+      },
+      {
+        "id": 4,
+        "title": "Button Clicks (Last Hour)",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "count_over_time({event_type=\"button_click\"}[1h])",
+            "refId": "A"
+          }
+        ],
+        "gridPos": {
+          "h": 6,
+          "w": 6,
+          "x": 6,
+          "y": 8
+        }
+      },
+      {
+        "id": 5,
+        "title": "Route Changes (Last Hour)",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "count_over_time({event_type=\"route_change\"}[1h])",
+            "refId": "A"
+          }
+        ],
+        "gridPos": {
+          "h": 6,
+          "w": 6,
+          "x": 12,
+          "y": 8
+        }
+      },
+      {
+        "id": 6,
+        "title": "Time on Page Events",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "count_over_time({event_type=\"time_on_page\"}[1h])",
+            "refId": "A"
+          }
+        ],
+        "gridPos": {
+          "h": 6,
+          "w": 6,
+          "x": 18,
+          "y": 8
+        }
+      },
+      {
+        "id": 7,
+        "title": "All Events Timeline",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "{event_type=~\".*\"}",
+            "refId": "A"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 14
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s"
+  }
+}
